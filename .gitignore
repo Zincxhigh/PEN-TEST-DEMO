@@ -1,0 +1,4 @@
+data/
+__pycache__/
+static/uploads/*
+!static/uploads/seed_*.png

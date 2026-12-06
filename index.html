@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PEN-TEST | Escape Your Fate</title>
+    <meta
+      name="description"
+      content="PEN-TEST is a Hack Club cybersecurity community where teens build projects, learn security, and explore practical skills in a safe, creative environment."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/fx.css') }}" />
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='logo.ico') }}" />
+  </head>
+  <body>
+    <div class="demo-banner">DEMO MODE • PREVIEW ONLY • NOT IN PRODUCTION</div>
+
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="#top" class="nav-logo">PEN-TEST</a>
+
+      <div class="nav-links">
+        <a href="#about">ABOUT</a>
+        <a href="#explore">EXPLORE</a>
+        <a href="#how-it-works">HOW IT WORKS</a>
+        <a href="{{ url_for('dashboard') }}">DASHBOARD</a>
+        <a href="{{ url_for('community') }}">COMMUNITY</a>
+        <a href="{{ url_for('journal') }}">LOGBOOK <i class="nav-new">NEW</i></a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <a href="{{ url_for('dashboard') }}" class="nav-button">ENTER →</a>
+    </nav>
+
+    <img src="{{ url_for('static', filename='images/flag-orpheus-left.svg') }}" alt="PEN-TEST - Escape Your Fate" />
+
+    <header class="hero" id="top" data-rain>
+      <div class="hero-logo">
+        <img src="{{ url_for('static', filename='images/ESCAPE_YOUR_FATE.png') }}" alt="PEN-TEST - Escape Your Fate" />
+      </div>
+
+      <p class="hero-label">HACK CLUB • BUILD • LEARN</p>
+
+      <p class="hero-description">
+        A Hack Club cybersecurity community where teens learn by building real projects,
+        exploring security, and hacking together in a safe, creative environment.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="{{ url_for('dashboard') }}" class="button primary-button">ENTER →</a>
+        <a href="#join" class="button secondary-button">LEARN MORE</a>
+      </div>
+    </header>
+
+    <div class="band" aria-hidden="true">
+      <div class="band-track">
+        <span>ESCAPE YOUR FATE</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK IT SAFELY</span><span>⚑</span>
+        <span>ESCAPE YOUR FATE</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK IT SAFELY</span><span>⚑</span>
+        <span>ESCAPE YOUR FATE</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK IT SAFELY</span><span>⚑</span>
+        <span>ESCAPE YOUR FATE</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK IT SAFELY</span><span>⚑</span>
+      </div>
+    </div>
+
+    <section class="section about" id="about">
+      <div class="section-heading">
+        <h2 class="glitch">BUILD STUFF.<strong> BREAK IT SAFELY.</strong></h2>
+      </div>
+
+      <div class="about-content">
+        <p>
+          PEN-TEST is a Hack Club cybersecurity YSWS built for curious teens who want to
+          learn by doing, not by watching. We combine community, projects, and hands-on
+          security practice.
+        </p>
+
+        <p>
+          Instead of only reading about cyber, you’ll ship projects, document your process,
+          and learn how security works in the real world with other builders from your club.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading">
+        <h2>WHAT WILL YOUR<strong> CLUB BUILD?</strong></h2>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-heading">
+            <span class="card-number">01</span>
+            <h3>WEB SECURITY</h3>
+          </div>
+          <p>Explore vulnerabilities and learn how modern web applications can be secured.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <span class="card-number">02</span>
+            <h3>NETWORK SECURITY</h3>
+          </div>
+          <p>Understand networks, traffic, protocols, and defensive security concepts.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <span class="card-number">03</span>
+            <h3>CRYPTOGRAPHY</h3>
+          </div>
+          <p>Explore the techniques used to protect information and communications.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <span class="card-number">04</span>
+            <h3>OSINT</h3>
+          </div>
+          <p>Learn how publicly available information can be researched responsibly.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <span class="card-number">05</span>
+            <h3>DIGITAL FORENSICS</h3>
+          </div>
+          <p>Discover how digital evidence can be analyzed during investigations.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <span class="card-number">06</span>
+            <h3>INCIDENT RESPONSE</h3>
+          </div>
+          <p>Learn how security teams detect, investigate, and respond to incidents.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section tools-section">
+      <div class="section-heading">
+        <h2>LEARN THE <strong>TOOLS.</strong></h2>
+      </div>
+
+      <div class="tools">
+        <div class="tool">Wireshark</div>
+        <div class="tool">Nmap</div>
+        <div class="tool">Burp Suite</div>
+        <div class="tool">Metasploit</div>
+        <div class="tool">Hashcat</div>
+        <div class="tool">Volatility</div>
+        <div class="tool">Autopsy</div>
+        <div class="tool">BeEF</div>
+        <div class="tool">+</div>
+      </div>
+
+      <p class="tool-note">
+        Tools are explored for ethical learning, defensive research, and authorized testing.
+      </p>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="section-heading">
+        <h2>HOW IT <strong>WORKS.</strong></h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div>
+            <h3>Join the club</h3>
+            <p>Meet other builders, get curious, and pick a cybersecurity challenge to explore.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <div>
+            <h3>Build something real</h3>
+            <p>Turn an idea into a mini project and learn through hands-on problem solving.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <div>
+            <h3>Track your progress</h3>
+            <p>Document what you learn and reflect on the process as your project grows.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">04</div>
+          <div>
+            <h3>Earn FLAGS</h3>
+            <p>Solve challenges, unlock rewards, and build your reputation in the arena.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="section-heading">
+        <h2>FAQ</h2>
+        <p>Everything you need to know before jumping into PEN-TEST.</p>
+      </div>
+
+      <div class="faq-container">
+        <details class="faq-item">
+          <summary>What tools can I use?</summary>
+          <div class="faq-answer">
+            <p>Wireshark, Nmap, Burp Suite, Metasploit, Hashcat, Volatility, Autopsy, BeEF — anything you like as long as it is for learning, research, or authorized testing.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How many submissions can I make?</summary>
+          <div class="faq-answer">
+            <p>As many as you want!</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I use AI?</summary>
+          <div class="faq-answer">
+            <p>AI is not allowed. We want to see your work, not AI-generated shortcuts.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I participate?</summary>
+          <div class="faq-answer">
+            <p>Any teenager ages 13–18 (under 19) can join! We are especially welcoming to beginners.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I join even if I can't code?</summary>
+          <div class="faq-answer">
+            <p>Absolutely. Beginners are more than welcome in PEN-TEST — curiosity matters as much as experience.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I submit my project to another YSWS?</summary>
+          <div class="faq-answer">
+            <p>Double-dipping isn't allowed, sorry!</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I get into the dashboard?</summary>
+          <div class="faq-answer">
+            <p>Use the <a href="{{ url_for('dashboard') }}" style="color:#ff3030;">Enter</a> button to access the dashboard and shop.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I submit team projects?</summary>
+          <div class="faq-answer">
+            <p>No, sorry! Personal projects only.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="final" id="join">
+      <h2>READY TO<br /><span>BUILD SOMETHING WILD?</span></h2>
+
+      <a href="{{ url_for('dashboard') }}" class="button primary-button">ENTER →</a>
+      <a href="#top" class="button secondary-button">BACK TO TOP</a>
+    </section>
+
+    <footer>
+      <strong>PEN-TEST</strong>
+      <p>Made with ♡ by teens for teens · <a href="{{ url_for('dashboard') }}" style="color:#ff3030;">Dashboard</a></p>
+    </footer>
+      <script src="{{ url_for('static', filename='js/fx.js') }}"></script>
+  </body>
+</html>

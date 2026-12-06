@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf }}" />
+    <title>PEN-TEST | Community</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/dashboard.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/journal.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/fx.css') }}" />
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='logo.ico') }}" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="{{ url_for('index') }}" class="nav-logo">PEN-TEST</a>
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}#projects">PROJECTS</a>
+        <a href="{{ url_for('community') }}" class="active">COMMUNITY</a>
+        <a href="{{ url_for('journal') }}">LOGBOOK</a><i class="nav-new">NEW</i>
+        <a href="{{ url_for('shop') }}">SHOP</a>
+      </div>
+      <a href="{{ url_for('dashboard') }}" class="logout">DASHBOARD</a>
+    </nav>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <main>
+      <section class="intro" data-rain>
+        <div class="intro-grid single">
+          <div>
+            <p class="tiny">
+              COMMUNITY // EVERYONE'S LOGS
+              <span class="sticker green live-tag"><i class="live-dot"></i>LIVE</span>
+            </p>
+            <h1 class="glitch">SEE WHAT <span class="red">WE</span> SHIPPED<span class="red">.</span></h1>
+            <p class="intro-copy">
+              Projects from every builder in the club. Flag the ones you like, steal ideas
+              (nicely), and get inspired for your next log. Want your work up here?
+              Write it in your <b>LOGBOOK</b>.
+            </p>
+            <a href="{{ url_for('journal') }}" class="red-button">WRITE YOUR OWN LOG →</a>
+          </div>
+        </div>
+        <div class="status-strip four">
+          <div><span>LOGS</span><strong class="red" id="statEntries">000</strong></div>
+          <div><span>BUILDERS</span><strong id="statBuilders">000</strong></div>
+          <div><span>HOURS LOGGED</span><strong class="purple" id="statHours">000</strong></div>
+          <div><span>LEAKS BLOCKED</span><strong class="green" id="statLeaks">000</strong></div>
+        </div>
+      </section>
+
+      <section class="section feed-section" id="feed">
+        <div class="section-top">
+          <span>01 // THE FEED</span>
+          <span id="feedCount">LOADING...</span>
+        </div>
+
+        <div class="feed-heading">
+          <h2>THE<br /><span>CLUB.</span> <span class="sticker purple feed-sticker">⚑ FLAG THE GOOD ONES</span></h2>
+          <div class="filters" id="filters">
+            <button type="button" class="chip active" data-cat="">ALL</button>
+            {% for c in categories %}
+            <button type="button" class="chip" data-cat="{{ c }}">{{ c }}</button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="feed-layout">
+          <div class="feed" id="feedList"></div>
+
+          <aside class="side">
+            <div class="side-box">
+              <p class="side-title">TOP BUILDERS // HOURS</p>
+              <div id="leaders"></div>
+            </div>
+            <div class="side-box">
+              <p class="side-title">OPSEC GRADES</p>
+              <ul class="grade-key">
+                <li><b class="g-S">S</b> clean. nothing leaked.</li>
+                <li><b class="g-A">A</b> small slip, caught</li>
+                <li><b class="g-B">B</b> sloppy, caught</li>
+                <li><b class="g-C">C</b> yikes, caught</li>
+              </ul>
+              <p class="side-note">Every log here was scanned before it went live.</p>
+            </div>
+            <div class="side-box hint">
+              <p class="side-title">HIDDEN FLAG</p>
+              <p>Somebody posted something weird. Open your <a href="{{ url_for('journal') }}" class="text-link">LOGBOOK</a> terminal, <code>decode</code> it, then claim it with <code>flag</code>.</p>
+            </div>
+            <a href="{{ url_for('journal') }}" class="red-button side-cta">POST A LOG →</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="band" aria-hidden="true">
+      <div class="band-track" id="bandTrack"></div>
+    </div>
+
+    <dialog id="lightbox" class="lightbox"><img id="lightboxImg" alt="" /></dialog>
+
+    <footer>
+      <strong>PEN-TEST</strong>
+      <p>MADE WITH ♡ BY TEENS, FOR TEENS</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/fx.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/logcards.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/community.js') }}"></script>
+  </body>
+</html>

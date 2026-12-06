@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf }}" />
+    <title>PEN-TEST | Logbook</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/dashboard.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/journal.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/fx.css') }}" />
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='logo.ico') }}" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="{{ url_for('index') }}" class="nav-logo">PEN-TEST</a>
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}#projects">PROJECTS</a>
+        <a href="{{ url_for('community') }}">COMMUNITY</a>
+        <a href="{{ url_for('journal') }}" class="active">LOGBOOK</a> <i class="nav-new">NEW</i>
+        <a href="{{ url_for('shop') }}">SHOP</a>
+      </div>
+      <a href="{{ url_for('dashboard') }}" class="logout">DASHBOARD</a>
+    </nav>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <main>
+      <section class="intro" data-rain>
+        <div class="intro-grid">
+          <div>
+            <p class="tiny">LOGBOOK // YOUR JOURNAL <span class="sticker green live-tag"><i class="live-dot"></i>LIVE</span></p>
+            <h1 class="glitch">SHOW <span class="red">YOUR</span> WORK<span class="red">.</span></h1>
+            <p class="intro-copy">
+              Your personal journal. Log what you built, drop a screenshot, count your hours.
+              Every post gets scanned by the <b>OPSEC SCANNER</b> before it goes live, so leaks
+              never make it out. Want to see what everyone else made? Check the <a href="{{ url_for('community') }}" class="text-link">COMMUNITY</a>.
+            </p>
+            <a href="#compose" class="red-button">NEW LOG →</a>
+          </div>
+
+          <aside class="builder" aria-label="Your builder card">
+            <span class="sticker gold builder-sticker">YOU</span>
+            <p class="b-label">BUILDER CARD</p>
+            <p class="b-rank" id="rankName">NEWBIE</p>
+            <div class="bar" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100" id="rankBar"><i id="rankFill"></i></div>
+            <p class="b-next" id="rankNext">0 / 50 FLAGS TO NEXT RANK</p>
+            <div class="b-row">
+              <div><span>STREAK</span><strong id="streakNum" class="gold">0</strong><small>DAYS</small></div>
+              <div><span>YOUR LOGS</span><strong id="myLogs">0</strong><small>POSTED</small></div>
+            </div>
+            <p class="b-label">BADGES <em id="badgeCount">0/6</em></p>
+            <div class="badges" id="badges"></div>
+          </aside>
+        </div>
+        <div class="status-strip four">
+          <div><span>YOUR LOGS</span><strong class="red" id="statEntries">000</strong></div>
+          <div><span>YOUR HOURS</span><strong id="statHours">000</strong></div>
+          <div><span>YOUR LEAKS BLOCKED</span><strong class="purple" id="statLeaks">000</strong></div>
+          <div><span>YOUR FLAGS</span><strong class="green" id="statMine">000</strong></div>
+        </div>
+      </section>
+
+      <section class="section compose" id="compose">
+        <div class="section-top">
+          <span>01 // NEW LOG ENTRY</span>
+          <span>OPSEC SCANNER: <b class="green" id="scannerState">ARMED</b></span>
+        </div>
+
+        <div class="compose-grid">
+          <form class="log-form" id="logForm" novalidate autocomplete="off">
+            <div class="row two">
+              <label>
+                <span>HANDLE</span>
+                <input id="fHandle" name="handle" type="text" maxlength="20" placeholder="ghostbyte" required />
+              </label>
+              <label>
+                <span>HOURS SPENT</span>
+                <input id="fHours" name="hours" type="number" min="0.25" max="24" step="0.25" placeholder="2.5" required />
+              </label>
+            </div>
+
+            <div class="row two">
+              <label>
+                <span>PROJECT</span>
+                <input id="fProject" name="project" type="text" maxlength="60" placeholder="PORT SCANNER" required />
+              </label>
+              <label>
+                <span>CATEGORY</span>
+                <select id="fCategory" name="category">
+                  {% for c in categories %}
+                  <option value="{{ c }}">{{ c }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>WHAT DID YOU DO? <em id="charCount">0/800</em></span>
+              <textarea id="fText" name="text" rows="5" maxlength="800" placeholder="Tell the club what you built, broke, or learned..." required></textarea>
+            </label>
+
+            <label class="ship-toggle" for="fShip">
+              <input id="fShip" type="checkbox" />
+              <span class="ship-box-ui" aria-hidden="true"></span>
+              <span class="ship-copy"><b>THIS IS A SHIP</b><small>finished and working? ship it for x1.5 flags</small></span>
+            </label>
+
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Add screenshots">
+              <input id="fImages" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden />
+              <strong>+ DROP SCREENSHOTS</strong>
+              <small>or click to browse &middot; max 3 &middot; 6MB each &middot; JPG PNG GIF WEBP</small>
+            </div>
+            <div class="previews" id="previews"></div>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <div class="form-actions">
+              <button type="submit" class="red-button" id="submitBtn">SCAN &amp; PUBLISH →</button>
+              <span class="reward">EST. REWARD: <b class="green" id="estFlags">+0</b> FLAGS</span>
+            </div>
+          </form>
+
+          <aside class="scanner">
+            <div class="scanner-bar">
+              <span>opsec-scanner v1.0</span>
+              <span class="dots"><i></i><i></i><i></i></span>
+            </div>
+            <div class="scanner-out" id="termOut" aria-live="polite"></div>
+            <form class="scanner-in" id="termForm" autocomplete="off">
+              <span>&gt;</span>
+              <input id="termInput" type="text" spellcheck="false" placeholder="type 'help'" aria-label="Terminal command" />
+            </form>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section feed-section" id="feed">
+        <div class="section-top">
+          <span>02 // YOUR JOURNAL</span>
+          <span id="feedCount">LOADING...</span>
+        </div>
+
+        <div class="feed-heading">
+          <h2>YOUR<br /><span>LOGS.</span> <a href="{{ url_for('community') }}" class="sticker purple feed-sticker">SEE EVERYONE'S →</a></h2>
+          <div class="filters" id="filters">
+            <button type="button" class="chip active" data-cat="">ALL</button>
+            {% for c in categories %}
+            <button type="button" class="chip" data-cat="{{ c }}">{{ c }}</button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="feed-layout">
+          <div class="feed" id="feedList"></div>
+
+          <aside class="side">
+            <div class="side-box">
+              <p class="side-title">OPSEC GRADES</p>
+              <ul class="grade-key">
+                <li><b class="g-S">S</b> clean. nothing leaked.</li>
+                <li><b class="g-A">A</b> small slip, caught</li>
+                <li><b class="g-B">B</b> sloppy, caught</li>
+                <li><b class="g-C">C</b> yikes, caught</li>
+              </ul>
+              <p class="side-note">GPS in a photo costs you the most. Always check your screenshots.</p>
+            </div>
+            <div class="side-box hint">
+              <p class="side-title">WANT INSPIRATION?</p>
+              <p>Everyone's projects live in the community feed. Flag the ones you like.</p>
+              <a href="{{ url_for('community') }}" class="text-link">OPEN THE COMMUNITY →</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="band" aria-hidden="true">
+      <div class="band-track" id="bandTrack"></div>
+    </div>
+
+    <dialog id="lightbox" class="lightbox"><img id="lightboxImg" alt="" /></dialog>
+
+    <footer>
+      <strong>PEN-TEST</strong>
+      <p>MADE WITH ♡ BY TEENS, FOR TEENS</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/fx.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/logcards.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/journal.js') }}"></script>
+  </body>
+</html>
