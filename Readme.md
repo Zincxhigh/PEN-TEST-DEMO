@@ -48,24 +48,14 @@ python main.py
 
 Builders post a **log**: project, category, hours spent, a write-up and up to 3 screenshots. Logs earn flags (10 per hour), can be flagged by others, filtered by category, and feed a "top builders" board.
 
-### What makes it different: the OPSEC Scanner
+### What makes it different:
 
 Every post is scanned *before* it is published, and a live terminal shows what it finds:
 
 - **Image sanitizer**: uploads are decoded and re-encoded from raw pixels, so EXIF / GPS / camera / timestamp / text-chunk metadata never reaches the feed.
-- **Secret sniffer**: tokens, API keys, JWTs, private keys, credentials, emails and public IPs are redacted in the text (lab/private IPs are allowed).
-- **OPSEC grade** (S/A/B/C) on every log, and +5 bonus flags for a perfectly clean post.
-- **Hardening**: strict CSP, CSRF tokens on writes, nosniff / frame-deny, upload size and type limits, rate limiting, `textContent`-only rendering.
-- **Terminal**: type `help` (commands: `scan`, `decode`, `rot13`, `headers`, `flag`...). There's a hidden flag in the feed for sharp-eyed builders.
+- **OPSEC grade** (S/A/B/C) on every log.
+- **Terminal**: CTF competitions every week for extra flags and knowlege .
 
-Install and run: `pip install -r requirements.txt && python main.py`, then open `/journal`. Posts are stored in `data/journal.json` and uploads in `static/uploads/` (both created automatically).
 
-## Making it feel alive (Hack Club YSWS style)
 
-- **Ship logs**: tick "THIS IS A SHIP" for x1.5 flags, a stamped `SHIPPED` card and a Hours / Flags / Flags-per-hour summary, like Flavortown ships.
-- **Builder card**: ranks (NEWBIE → SCRIPT KIDDIE → HACKER → RED TEAMER → ESCAPER) with a progress bar, a daily streak, and 6 unlockable badges (stored in your browser).
-- **Confetti** on publish, ships, rank-ups, badges and flag claims, plus tilted stickers, toasts and a scrolling red band.
-- **Code rain** behind the hero sections, glitch headings, scroll reveals and count-up numbers.
-- **Easter egg**: try the Konami code on any page (↑ ↑ ↓ ↓ ← → ← → B A).
 
-Shared effects live in `static/js/fx.js` and `static/styles/fx.css` and respect `prefers-reduced-motion`.
