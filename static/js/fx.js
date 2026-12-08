@@ -156,13 +156,6 @@
     requestAnimationFrame(step);
   }
 
-  // ------------------------------------------------------ click sparks
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('.red-button, .button, .primary-button, .chip, .flag-btn')) {
-      confetti({ x: e.clientX, y: e.clientY, count: 14, power: 0.55 });
-    }
-  });
-
   // --------------------------------------------------------------- konami
   const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   let ki = 0;

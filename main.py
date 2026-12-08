@@ -13,10 +13,8 @@ from flask import Flask, abort, jsonify, render_template, request, send_from_dir
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-BUNDLED_UPLOAD_DIR = os.path.join(BASE_DIR, "static", "uploads")  # read-only seed images
+BUNDLED_UPLOAD_DIR = os.path.join(BASE_DIR, "static", "uploads")  
 
-# Serverless hosts (Vercel / Lambda) have a read-only filesystem except /tmp.
-# Writing to the project folder at import time is what caused FUNCTION_INVOCATION_FAILED.
 SERVERLESS = bool(os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"))
 if SERVERLESS:
     WRITE_ROOT = os.path.join("/tmp", "pen-test")
@@ -30,17 +28,11 @@ BUNDLED_DATA_FILE = os.path.join(BASE_DIR, "data", "journal.json")
 
 app = Flask(__name__, template_folder=BASE_DIR)
 if SERVERLESS:
-    # Behind Vercel's proxy: use the real client IP (rate limiting) and scheme.
     from werkzeug.middleware.proxy_fix import ProxyFix
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
 
 def _load_secret_key():
-    """Env var wins; otherwise keep a key on disk so sessions (and 'my logs') survive restarts.
-
-    Never raises: if the disk is not writable we fall back to an in-memory key.
-    Set SECRET_KEY in the environment on Vercel so sessions survive cold starts.
-    """
     env = os.environ.get("SECRET_KEY")
     if env:
         return env
@@ -80,11 +72,8 @@ for _d in (UPLOAD_DIR, DATA_DIR):
     try:
         os.makedirs(_d, exist_ok=True)
     except OSError:
-        pass  # never crash at import time because of the filesystem
+        pass  
 
-# --------------------------------------------------------------------------
-# Journal limits
-# --------------------------------------------------------------------------
 CATEGORIES = ["WEB", "PENTEST", "CRYPTO", "OSINT", "FORENSICS", "AUTOMATION"]
 HANDLE_RE = re.compile(r"^[A-Za-z0-9_-]{2,20}$")
 MAX_IMAGES = 3
@@ -93,20 +82,11 @@ FLAGS_PER_HOUR = 10
 CLEAN_BONUS = 5
 SHIP_MULTIPLIER = 1.5
 MAX_ENTRIES = 500
-POST_COOLDOWN = 4  # seconds between posts per IP
+POST_COOLDOWN = 4  
 
 _lock = threading.Lock()
 _last_post = {}
 
-# --------------------------------------------------------------------------
-# OPSEC SCANNER  (the thing that makes this YSWS different)
-#
-# 1. Every uploaded picture is decoded, rotated, and RE-ENCODED from raw
-#    pixels, which drops EXIF / GPS / PNG text chunks. We report what we found.
-# 2. Journal text is sniffed for leaked secrets (tokens, keys, creds, emails,
-#    public IPs) and they are redacted *before* anything is stored.
-# 3. Each post gets an OPSEC grade. Clean posts earn bonus flags.
-# --------------------------------------------------------------------------
 SECRET_PATTERNS = [
     ("PRIVATE KEY", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)")),
     ("GITHUB TOKEN", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b")),
@@ -120,7 +100,6 @@ IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 
 
 def scan_text(text):
-    """Return (clean_text, [finding types]). Redacts secrets in place."""
     found = []
 
     def make_sub(label):
@@ -137,7 +116,7 @@ def scan_text(text):
             ip = ipaddress.ip_address(match.group(0))
         except ValueError:
             return match.group(0)
-        if ip.is_global:  # lab / loopback / RFC1918 addresses are fine
+        if ip.is_global:  
             found.append("PUBLIC IP")
             return "[REDACTED:PUBLIC IP]"
         return match.group(0)
@@ -147,7 +126,6 @@ def scan_text(text):
 
 
 def sanitize_image(storage):
-    """Validate + re-encode an upload. Returns (filename, metadata_findings)."""
     raw = storage.read(MAX_IMAGE_BYTES + 1)
     if not raw or len(raw) > MAX_IMAGE_BYTES:
         raise ValueError("image too large (max 6MB)")
@@ -181,7 +159,6 @@ def sanitize_image(storage):
     if img.info.get("icc_profile"):
         meta.append("ICC PROFILE")
 
-    # Re-encode from pixels only: nothing else survives.
     img = ImageOps.exif_transpose(img)
     img.thumbnail((1600, 1600))
     has_alpha = img.mode in ("RGBA", "LA", "P") and (img.mode != "P" or "transparency" in img.info)
@@ -221,9 +198,6 @@ def grade_scan(secrets_found, meta_found):
     return grade, score
 
 
-# --------------------------------------------------------------------------
-# Storage (flat JSON file, plenty for a demo)
-# --------------------------------------------------------------------------
 def _ago(**kw):
     return (datetime.now(timezone.utc) - timedelta(**kw)).isoformat()
 
@@ -265,7 +239,6 @@ def _seed():
 
 def load_entries():
     if not os.path.exists(DATA_FILE):
-        # First run on this instance: start from the bundled file if there is one, else the seed.
         seed = None
         try:
             with open(BUNDLED_DATA_FILE, "r", encoding="utf-8") as fh:
@@ -276,7 +249,7 @@ def load_entries():
         try:
             save_entries(entries)
         except OSError:
-            return entries  # read-only disk: still show the page
+            return entries 
         return entries
     try:
         with open(DATA_FILE, "r", encoding="utf-8") as fh:
@@ -312,7 +285,7 @@ def compute_stats(entries):
 
 def public(entry):
     out = dict(entry)
-    owner = out.pop("owner", None)  # never send owner ids to the browser
+    owner = out.pop("owner", None)  
     out["mine"] = bool(owner) and owner == session.get("owner")
     out["images"] = [f"/static/uploads/{name}" for name in entry["images"]]
     out["flagged"] = entry["id"] in session.get("flagged", [])
@@ -320,9 +293,6 @@ def public(entry):
     return out
 
 
-# --------------------------------------------------------------------------
-# Security helpers
-# --------------------------------------------------------------------------
 def csrf_token():
     session.permanent = True
     if "csrf" not in session:
@@ -359,10 +329,6 @@ def security_headers(resp):
     return resp
 
 
-# --------------------------------------------------------------------------
-# Uploaded images: new uploads live in UPLOAD_DIR (/tmp on Vercel), seed images
-# ship with the code in static/uploads.
-# --------------------------------------------------------------------------
 @app.route("/static/uploads/<path:filename>")
 def uploaded_file(filename):
     for folder in (UPLOAD_DIR, BUNDLED_UPLOAD_DIR):
@@ -372,9 +338,7 @@ def uploaded_file(filename):
     abort(404)
 
 
-# --------------------------------------------------------------------------
-# Pages
-# --------------------------------------------------------------------------
+
 @app.route("/")
 @app.route("/index")
 def index():
@@ -403,9 +367,7 @@ def community():
     return render_template("community.html", csrf=csrf_token(), categories=CATEGORIES)
 
 
-# --------------------------------------------------------------------------
-# Journal API
-# --------------------------------------------------------------------------
+
 @app.route("/api/journal")
 def api_journal():
     category = request.args.get("category", "").upper()

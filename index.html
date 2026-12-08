@@ -19,7 +19,6 @@
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='logo.ico') }}" />
   </head>
   <body>
-    <div class="demo-banner">DEMO MODE • PREVIEW ONLY • NOT IN PRODUCTION</div>
 
     <nav class="navbar" aria-label="Main navigation">
       <a href="#top" class="nav-logo">PEN-TEST</a>
@@ -28,16 +27,12 @@
         <a href="#about">ABOUT</a>
         <a href="#explore">EXPLORE</a>
         <a href="#how-it-works">HOW IT WORKS</a>
-        <a href="{{ url_for('dashboard') }}">DASHBOARD</a>
-        <a href="{{ url_for('community') }}">COMMUNITY</a>
-        <a href="{{ url_for('journal') }}">LOGBOOK <i class="nav-new">NEW</i></a>
         <a href="#faq">FAQ</a>
       </div>
 
       <a href="{{ url_for('dashboard') }}" class="nav-button">ENTER →</a>
     </nav>
 
-    <img src="{{ url_for('static', filename='images/flag-orpheus-left.svg') }}" alt="PEN-TEST - Escape Your Fate" />
 
     <header class="hero" id="top" data-rain>
       <div class="hero-logo">
@@ -59,35 +54,34 @@
 
     <div class="band" aria-hidden="true">
       <div class="band-track">
-        <span>ESCAPE YOUR FATE</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK IT SAFELY</span><span>⚑</span>
-        <span>ESCAPE YOUR FATE</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK IT SAFELY</span><span>⚑</span>
-        <span>ESCAPE YOUR FATE</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK IT SAFELY</span><span>⚑</span>
-        <span>ESCAPE YOUR FATE</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK IT SAFELY</span><span>⚑</span>
+        <span>HACK IT UP</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK</span><span>⚑</span><span>BUILD IT AGAIN</span>
+        <span>HACK IT UP</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK</span><span>⚑</span><span>BUILD IT AGAIN</span>
+        <span>HACK IT UP</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK</span><span>⚑</span><span>BUILD IT AGAIN</span>
+        <span>HACK IT UP</span><span>★</span><span>HACK CLUB</span><span>⚑</span><span>BUILD</span><span>★</span><span>BREAK</span><span>⚑</span><span>BUILD IT AGAIN</span>
       </div>
     </div>
 
     <section class="section about" id="about">
       <div class="section-heading">
-        <h2 class="glitch">BUILD STUFF.<strong> BREAK IT SAFELY.</strong></h2>
+        <h2 class="section-heading">BUILD STUFF <strong>AND UNDERSTAND THE PSYIC OF SECURITY</strong></h2>
       </div>
 
       <div class="about-content">
         <p>
           PEN-TEST is a Hack Club cybersecurity YSWS built for curious teens who want to
-          learn by doing, not by watching. We combine community, projects, and hands-on
-          security practice.
+          learn by doing, not by watching. Here you will learn and explore the world of cybersecurity.
         </p>
 
         <p>
           Instead of only reading about cyber, you’ll ship projects, document your process,
-          and learn how security works in the real world with other builders from your club.
+          and learn how security works in the real world with other builders from Hack club.
         </p>
       </div>
     </section>
 
     <section class="section" id="explore">
       <div class="section-heading">
-        <h2>WHAT WILL YOUR<strong> CLUB BUILD?</strong></h2>
+        <h2>WHAT WILL YOU<strong> BUILD?</strong></h2>
       </div>
 
       <div class="cards">
@@ -172,8 +166,8 @@
         <div class="step">
           <div class="step-number">01</div>
           <div>
-            <h3>Join the club</h3>
-            <p>Meet other builders, get curious, and pick a cybersecurity challenge to explore.</p>
+            <h3>Join!</h3>
+            <p>Meet other builders, Learn,build and pick a cybersecurity challenge to explore.</p>
           </div>
         </div>
 
@@ -197,7 +191,7 @@
           <div class="step-number">04</div>
           <div>
             <h3>Earn FLAGS</h3>
-            <p>Solve challenges, unlock rewards, and build your reputation in the arena.</p>
+            <p>Solve challenges, unlock rewards, and Keep building.</p>
           </div>
         </div>
       </div>
@@ -269,7 +263,7 @@
     </section>
 
     <section class="final" id="join">
-      <h2>READY TO<br /><span>BUILD SOMETHING WILD?</span></h2>
+      <h2>READY TO<br /><span>BUILD SOMETHING ANYTHING PLZ?</span></h2>
 
       <a href="{{ url_for('dashboard') }}" class="button primary-button">ENTER →</a>
       <a href="#top" class="button secondary-button">BACK TO TOP</a>

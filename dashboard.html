@@ -22,7 +22,7 @@
       <div class="nav-links">
         <a href="#projects">PROJECTS</a>
         <a href="{{ url_for('community') }}">COMMUNITY</a>
-        <a href="{{ url_for('journal') }}">LOGBOOK <i class="nav-new">NEW</i></a>
+        <a href="{{ url_for('journal') }}">LOGBOOK
         <a href="{{ url_for('shop') }}">SHOP</a>
       </div>
       <a href="{{ url_for('index') }}" class="logout">HOME</a>
@@ -34,7 +34,7 @@
           <div>
             <p class="tiny">WELCOME BACK, BUILDER</p>
             <h1>
-              <span class="glitch">ESCAPE <span class="red">YOUR</span> FATE<span class="red">.</span></span>
+              <span class="section-heading">HACK <span class="red">IT</span> UP.<span class="red">.</span></span>
             </h1>
             <a href="#mission" class="red-button">GUIDE</a>
           </div>
@@ -62,8 +62,7 @@
             <p class="purple-text">WEB SECURITY / BEGINNER</p>
             <h2>THE FIRST<br /><span>BREACH.</span></h2>
             <p class="mission-copy">
-              Something is hiding in the system. Find it. Figure out why it exists.
-              Then learn how to stop it.
+              Something is hiding in the system. Find it. Figure out why it exists doument it and Earn your Flags.
             </p>
             <div class="mission-details">
               <span>+50 FLAGS</span>
@@ -85,7 +84,7 @@
 
       <section class="leaderboard section" id="community">
         <div class="leaderboard-heading">
-          <h2>THE<br /><span>ESCAPERS.</span></h2>
+          <h2><br /><span>HACKERS.</span></h2>
         </div>
         <div class="leaderboard-list">
           <div class="leaderboard-row header">
@@ -108,17 +107,6 @@
             <strong>---</strong>
             <b>000</b>
           </div>
-          <div class="leaderboard-row">
-            <span>04</span>
-            <strong>---</strong>
-            <b>000</b>
-          </div>
-          <div class="leaderboard-row">
-            <span>05</span>
-            <strong>---</strong>
-            <b>000</b>
-          </div>
-        </div>
       </section>
 
       <section class="projects section" id="projects">
@@ -127,7 +115,7 @@
           <div>
             <p>
               Your projects are the heart of PEN-TEST. Build whatever you're curious about.
-              Document what you learn.
+              and Don't forgot to Document what you learn and Earn Flags to Buy something from the shop.
             </p>
             <div class="project-links">
               <a href="#ctf" class="text-link">START A MISSION →</a>
@@ -163,7 +151,7 @@
         </div>
         <div class="challenge-box" style="margin-top: 30px; border: 1px solid #333; background:#090909; padding: 28px; max-width: 760px;">
           <p class="purple-text" style="margin-bottom: 12px; letter-spacing: 2px; font-size: 11px;">MISSION ID: PEN-TEST-01</p>
-          <h3 style="font-family:'Press Start 2P', monospace; font-size: 15px; line-height: 1.8; margin-bottom: 18px;">THE <span class="red">FLAG</span> IS HIDDEN.</h3>
+          <h3 style="font-family:'Press Start 2P', monospace; font-size: 15px; line-height: 1.8; margin-bottom: 18px;"><span class="red">FLAG</span></h3>
           <p style="color:#999; font-size: 14px; line-height: 1.9; margin-bottom: 18px;">Type the correct flag to unlock your progress tracker.</p>
           <form onsubmit="event.preventDefault(); const val = document.getElementById('flagInput').value.trim(); document.getElementById('flagStatus').textContent = val === 'PEN-TEST{ESCAPE_YOUR_FATE}' ? 'FLAG UNLOCKED' : 'INCORRECT FLAG'; document.getElementById('flagStatus').style.color = val === 'PEN-TEST{ESCAPE_YOUR_FATE}' ? '#b7f34a' : '#ff3030';" style="display:flex; flex-wrap:wrap; gap:12px;">
             <input id="flagInput" type="text" placeholder="ENTER FLAG" style="flex:1; min-width:220px; background:#050505; border:1px solid #333; color:#fff; padding:14px 16px; font:inherit;" />
@@ -214,15 +202,15 @@
 
       <div class="band" aria-hidden="true">
         <div class="band-track">
-          <span>KEEP SHIPPING</span><span>★</span><span>SECURE EVERYTHING</span><span>⚑</span><span>ESCAPE YOUR FATE</span><span>★</span>
-          <span>KEEP SHIPPING</span><span>★</span><span>SECURE EVERYTHING</span><span>⚑</span><span>ESCAPE YOUR FATE</span><span>★</span>
-          <span>KEEP SHIPPING</span><span>★</span><span>SECURE EVERYTHING</span><span>⚑</span><span>ESCAPE YOUR FATE</span><span>★</span>
-          <span>KEEP SHIPPING</span><span>★</span><span>SECURE EVERYTHING</span><span>⚑</span><span>ESCAPE YOUR FATE</span><span>★</span>
+          <span>KEEP SHIPPING</span><span>★</span><span>KEEP LEARNING</span><span>⚑</span><span>KEEP HACKING</span><span>★</span>
+          <span>KEEP SHIPPING</span><span>★</span><span>KEEP LEARNING</span><span>⚑</span><span>KEEP HACKING</span><span>★</span>
+          <span>KEEP SHIPPING</span><span>★</span><span>KEEP LEARNING</span><span>⚑</span><span>KEEP HACKING</span><span>★</span>
+          <span>KEEP SHIPPING</span><span>★</span><span>KEEP LEARNING</span><span>⚑</span><span>KEEP HACKING</span><span>★</span>
         </div>
       </div>
 
       <section class="final">
-        <h2>READY TO<br /><span>ESCAPE?</span></h2>
+        <h2>READY TO<br /><span>HACK?</span></h2>
         <a href="{{ url_for('shop') }}" class="red-button">SHOP →</a>
       </section>
     </main>

@@ -24,7 +24,7 @@
       <div class="nav-links">
         <a href="{{ url_for('dashboard') }}#projects">PROJECTS</a>
         <a href="{{ url_for('community') }}" class="active">COMMUNITY</a>
-        <a href="{{ url_for('journal') }}">LOGBOOK</a><i class="nav-new">NEW</i>
+        <a href="{{ url_for('journal') }}">LOGBOOK</a>
         <a href="{{ url_for('shop') }}">SHOP</a>
       </div>
       <a href="{{ url_for('dashboard') }}" class="logout">DASHBOARD</a>
@@ -40,9 +40,8 @@
           <div>
             <p class="tiny">
               COMMUNITY // EVERYONE'S LOGS
-              <span class="sticker green live-tag"><i class="live-dot"></i>LIVE</span>
             </p>
-            <h1 class="glitch">SEE WHAT <span class="red">WE</span> SHIPPED<span class="red">.</span></h1>
+            <h1 class="section-heading">SEE WHAT <span class="red">EVERYONE</span> SHIPPED<span class="red">.</span></h1>
             <p class="intro-copy">
               Projects from every builder in the club. Flag the ones you like, steal ideas
               (nicely), and get inspired for your next log. Want your work up here?
@@ -61,12 +60,11 @@
 
       <section class="section feed-section" id="feed">
         <div class="section-top">
-          <span>01 // THE FEED</span>
+          <span>01 // FEED</span>
           <span id="feedCount">LOADING...</span>
         </div>
 
         <div class="feed-heading">
-          <h2>THE<br /><span>CLUB.</span> <span class="sticker purple feed-sticker">⚑ FLAG THE GOOD ONES</span></h2>
           <div class="filters" id="filters">
             <button type="button" class="chip active" data-cat="">ALL</button>
             {% for c in categories %}
@@ -92,10 +90,6 @@
                 <li><b class="g-C">C</b> yikes, caught</li>
               </ul>
               <p class="side-note">Every log here was scanned before it went live.</p>
-            </div>
-            <div class="side-box hint">
-              <p class="side-title">HIDDEN FLAG</p>
-              <p>Somebody posted something weird. Open your <a href="{{ url_for('journal') }}" class="text-link">LOGBOOK</a> terminal, <code>decode</code> it, then claim it with <code>flag</code>.</p>
             </div>
             <a href="{{ url_for('journal') }}" class="red-button side-cta">POST A LOG →</a>
           </aside>
